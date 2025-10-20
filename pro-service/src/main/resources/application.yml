@@ -1,0 +1,21 @@
+server:
+  port: 8011
+
+spring:
+  application:
+    name: pro-service
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/springboot?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+
+  # Spring Session 配置
+  session:
+    store-type: jdbc
+    jdbc:
+      # 自动初始化表结构（仅开发环境使用）
+      initialize-schema: always
+      # 表名前缀（可选）
+      table-name: SPRING_SESSION

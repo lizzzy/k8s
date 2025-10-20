@@ -1,0 +1,115 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>    <!-- pom版本 -->
+
+  <groupId>com.pro</groupId>    <!-- 组织唯一标识 -->
+  <artifactId>proMgr</artifactId><!-- 项目唯一标识 -->
+  <version>1.0-SNAPSHOT</version><!-- 项目版本 -->
+
+  <name>proMgr</name>
+  <url>http://maven.apache.org</url>
+  <!-- 项目打包方式：jar/war/pom，父项目打成pom，子项目jar -->
+  <packaging>pom</packaging>
+  <!-- 新增包含子项目，父工程包含子项目 -->
+  <modules>
+    <module>eureka-service</module>
+    <module>pro-service</module>
+  </modules>
+<!--    定义一些属性，在其他地方引用-->
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <java.version>17</java.version>
+      <maven.compiler.source>17</maven.compiler.source>
+      <maven.compiler.target>17</maven.compiler.target>
+      <springboot.version>3.5.6</springboot.version>
+      <springcloud.version>2025.0.0</springcloud.version>
+  </properties>
+  <!--    管理依赖，声明依赖-->
+  <dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-dependencies</artifactId>
+            <version>${springboot.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-dependencies</artifactId>
+            <version>${springcloud.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+
+        <!-- Spring Cloud Alibaba 依赖管理 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+        </dependency>
+
+
+    </dependencies>
+  </dependencyManagement>
+
+<!--    引入依赖，真正依赖，版本可选，可在声明中指定，共有依赖放到主pom中-->
+    <!-- 公共依赖：所有子模块都会继承 -->
+  <dependencies>
+      <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-web</artifactId>
+      </dependency>
+
+      <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-test</artifactId>
+          <scope>test</scope>
+      </dependency>
+
+      <dependency>
+          <groupId>org.springframework.cloud</groupId>
+          <artifactId>spring-cloud-dependencies</artifactId>
+          <version>${springcloud.version}</version>
+          <type>pom</type>
+          <scope>import</scope>
+      </dependency>
+
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>3.8.1</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${springboot.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <!--    指定依赖下载地址，仓库列表，如指定为国内镜像-->
+    <repositories>
+    <!--        阿里云主仓库，代理了maven center和jcenter仓库-->
+        <repository>
+            <id>aliyun</id>
+            <name>aliyun</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+</project>
